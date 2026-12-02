@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTTECH — Network, Connectivity & Security Solutions | Douala</title>
+  <title>MTECH — Networks, Systems &amp; IT Infrastructure | Douala</title>
   <style>
     :root {
-      --bg: #07111f;
-      --surface: #0d1d33;
-      --surface-2: #132846;
-      --text: #f3f7fc;
-      --muted: #a6b9d1;
-      --accent: #2589ff;
-      --accent-2: #00c2a8;
-      --border: rgba(255, 255, 255, 0.12);
-      --radius: 14px;
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #16233b;
+      --text: #e6edf7;
+      --muted: #9fb0c7;
+      --accent: #1d9bf0;
+      --accent-soft: rgba(29, 155, 240, 0.14);
+      --border: rgba(159, 176, 199, 0.18);
     }
 
     * {
@@ -24,11 +23,10 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #060e19 0%, var(--bg) 55%, #091628 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      line-height: 1.6;
     }
 
     a {
@@ -36,346 +34,266 @@
       text-decoration: none;
     }
 
-    .container {
-      width: min(1060px, 92%);
-      margin: 0 auto;
-    }
-
     header {
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 17, 31, 0.85);
-      border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 1.15rem;
+      gap: 12px;
     }
 
-    .brand-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101d;
-      font-weight: 900;
-      font-size: 0.9rem;
+    .brand img {
+      height: 54px;
+      width: auto;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 4px 8px;
+      display: block;
     }
 
-    .nav-actions {
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    nav {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
       flex-wrap: wrap;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
+    nav a:hover {
       color: var(--text);
-    }
-
-    .lang-toggle {
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 0.85rem;
     }
 
     .hero {
-      padding: 56px 0 36px;
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 32px;
+      align-items: center;
     }
 
-    .eyebrow {
+    .badge {
       display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #67c3ff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      border: 1px solid rgba(29, 155, 240, 0.35);
     }
 
     h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      line-height: 1.12;
+      font-size: 2.25rem;
+      line-height: 1.2;
       margin-bottom: 14px;
-      font-weight: 800;
     }
 
     .hero p {
       color: var(--muted);
       font-size: 1.02rem;
-      max-width: 60ch;
-      margin-bottom: 22px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       margin-bottom: 24px;
     }
 
-    .contact-strip {
+    .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .contact-pill {
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.88rem;
       color: var(--text);
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
     }
 
-    .contact-pill span {
+    .logo-card {
+      background: #ffffff;
+      color: #0b1220;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-card img {
+      max-width: 100%;
+      max-height: 220px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .logo-card .caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1b365d;
+    }
+
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .section-lead {
       color: var(--muted);
-      margin-right: 6px;
+      margin-bottom: 26px;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      border-radius: 10px;
+      padding: 20px;
     }
 
-    .quick-card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .quick-card .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      margin-top: 12px;
-    }
-
-    label:first-of-type {
-      margin-top: 0;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .form-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    section {
-      padding: 28px 0;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-head h2 {
-      font-size: 1.45rem;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .filter-btn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
       color: #ffffff;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .service-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-    }
-
-    .service-card p {
+    .card p {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .service-card .pick-link {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent-2);
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(37, 137, 255, 0.18);
-      border: 1px solid rgba(37, 137, 255, 0.45);
-      color: #7ab8ff;
-      font-weight: 800;
-      font-size: 0.85rem;
       margin-bottom: 10px;
     }
 
-    .step-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
+    .card ul {
+      padding-left: 18px;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .credentials-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .cred-item-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .cred-item-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     footer {
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
+      padding: 28px 0;
       color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-row {
+      font-size: 0.88rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     @media (max-width: 820px) {
       .hero-grid,
-      .grid-2,
-      .steps {
+      .grid-3,
+      .credentials-box {
         grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.8rem;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#top" class="brand">
-        <span class="brand-badge">MT</span>
-        <span>MTTECH</span>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <img src="1775724654278.png" alt="MTECH Technology &amp; Security Solutions Logo" />
+        <div>
+          <div class="brand-title">MTECH</div>
+          <div class="brand-sub">Networks, Systems &amp; IT Infrastructure</div>
+        </div>
       </a>
-      <div class="nav-actions">
-        <button type="button" id="langBtn" class="btn lang-toggle" aria-label="Switch language">FR</button>
-        <a id="topWaBtn" href="https://wa.me/237653972203" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
-      </div>
+      <nav>
+        <a href="#capabilities">Core Work</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -383,122 +301,116 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span id="eyebrowText" class="eyebrow">Douala, Cameroon • Field &amp; On-Site IT</span>
-          <h1 id="heroTitle">Reliable Internet, Networks &amp; Security for Businesses and Homes in Douala.</h1>
-          <p id="heroDesc">
-            Practical technical setups and fast troubleshooting across Douala—built to keep your connection online, your premises monitored, and your computers running without downtime.
+          <span class="badge">Douala, Cameroon &bull; Hands-On Technical Execution</span>
+          <h1>Installing, Securing &amp; Improving Networks, Systems and IT Infrastructure</h1>
+          <p>
+            Practical engineering and field execution focused on building dependable networks, hardening
+            systems, and upgrading IT infrastructure for homes, offices, and organizations.
           </p>
-          <div class="hero-cta">
-            <a href="#request" id="ctaQuote" class="btn btn-primary">Request a Site Check or Quote</a>
-            <a href="#services" id="ctaServices" class="btn btn-secondary">View Services</a>
-          </div>
-          <div class="contact-strip">
-            <a href="tel:+237653972203" class="contact-pill"><span>Tel / WhatsApp:</span><strong>+237 653 972 203</strong></a>
-            <a href="mailto:arnoldmuseh5@gmail.com" class="contact-pill"><span>Email:</span><strong>arnoldmuseh5@gmail.com</strong></a>
+          <div class="actions">
+            <a class="btn-primary" href="#contact">Get in Touch</a>
+            <a class="btn-secondary" href="#capabilities">Explore Capabilities</a>
           </div>
         </div>
+        <div class="logo-card">
+          <img src="1775724654278.png" alt="MTECH Shield and Circuit Logo" />
+          <div class="caption">MTECH &mdash; Technology &amp; Security Solutions</div>
+        </div>
+      </div>
+    </section>
 
-        <div id="request" class="card quick-card">
-          <h2 id="formTitle">Quick Quote / Site Check</h2>
-          <p id="formSub" class="sub">Send your neighborhood in Douala and what needs attention.</p>
-
-          <label id="lblService" for="serviceSelect">Service Needed</label>
-          <select id="serviceSelect">
-            <option value="Internet & Multi-WAN Failover">Internet &amp; Multi-WAN Failover</option>
-            <option value="Wi-Fi Coverage & Network Setup">Wi-Fi Coverage &amp; Network Setup</option>
-            <option value="IP Surveillance & Security">IP Surveillance &amp; Security</option>
-            <option value="PC Diagnostics, Repair & Cabling">PC Diagnostics, Repair &amp; Cabling</option>
-          </select>
-
-          <label id="lblArea" for="areaInput">Area / Quarter in Douala</label>
-          <input id="areaInput" type="text" placeholder="e.g., Akwa, Bonapriso, PK12, Bonamoussadi" />
-
-          <label id="lblNotes" for="notesInput">Issue or Requirement</label>
-          <textarea id="notesInput" placeholder="Describe your internet drops, dead zones, cameras, or PC issue..."></textarea>
-
-          <div class="form-actions">
-            <button type="button" id="sendWaBtn" class="btn btn-primary">Send on WhatsApp</button>
-            <button type="button" id="sendMailBtn" class="btn btn-secondary">Send by Email</button>
+    <section id="capabilities">
+      <div class="container">
+        <h2>Core Infrastructure Capabilities</h2>
+        <p class="section-lead">
+          Focused hands-on work across deployment, security hardening, and performance improvement.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Installing Infrastructure</h3>
+            <p>Setting up clean, reliable physical and logical foundations from the ground up.</p>
+            <ul>
+              <li>Structured cabling, routing, switching &amp; connectivity (including Starlink &amp; multi-WAN setups)</li>
+              <li>Workstations, servers, OS deployments &amp; local network environments</li>
+              <li>Electronic security &amp; camera/surveillance installations</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2. Securing Networks &amp; Systems</h3>
+            <p>Reducing exposure and strengthening operational resilience across endpoints and services.</p>
+            <ul>
+              <li>Firewall &amp; network access controls and segmentation</li>
+              <li>Linux &amp; Windows system hardening, log review &amp; incident response</li>
+              <li>Backup practices &amp; practical vulnerability/exposure checks</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>3. Improving &amp; Maintaining</h3>
+            <p>Diagnosing bottlenecks, stabilizing uptime, and keeping infrastructure healthy over time.</p>
+            <ul>
+              <li>Troubleshooting network drops, latency, routing &amp; failover</li>
+              <li>Hardware diagnostics, upgrades, repair &amp; preventative maintenance</li>
+              <li>Documentation and clear handover for day-to-day operations</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="services">
+    <section id="credentials">
       <div class="container">
-        <div class="section-head">
+        <h2>Credentials &amp; Technical Background</h2>
+        <p class="section-lead">
+          Academic training, industry certifications, and practical field experience.
+        </p>
+        <div class="credentials-box">
           <div>
-            <h2 id="servicesHeading">Core Services</h2>
-            <p id="servicesSub">Focused technical fixes for shops, offices, clinics, and residences.</p>
+            <div class="cred-item-label">Lead Specialist</div>
+            <div class="cred-item-value">MUSEH ARNOLD TEBUG</div>
+
+            <div class="cred-item-label">Academic Degrees</div>
+            <div class="cred-item-value">
+              B.Tech in Network &amp; Security Administration (IUG, 2024)<br />
+              HND in Telecommunications (IUG, 2023)
+            </div>
+
+            <div class="cred-item-label">Languages</div>
+            <div class="cred-item-value">English (Native) &amp; French (Fluent)</div>
           </div>
-        </div>
 
-        <div class="filters" role="group" aria-label="Filter services">
-          <button type="button" class="filter-btn active" data-filter="all" id="fAll">All</button>
-          <button type="button" class="filter-btn" data-filter="network" id="fNet">Internet &amp; Wi-Fi</button>
-          <button type="button" class="filter-btn" data-filter="security" id="fSec">Surveillance</button>
-          <button type="button" class="filter-btn" data-filter="hardware" id="fHw">PCs &amp; Cabling</button>
-        </div>
+          <div>
+            <div class="cred-item-label">Certifications &amp; Badges</div>
+            <div class="cred-item-value">
+              Fortinet NSE 1 &amp; NSE 2 Certified<br />
+              Veeam Technical Specialist &amp; Veeam Technical Professional (M365)<br />
+              HP LIFE — Critical Thinking in the AI Era
+            </div>
 
-        <div class="grid-2" id="servicesGrid">
-          <article class="card service-card" data-cat="network">
-            <h3 data-en="Internet &amp; Multi-WAN Failover" data-fr="Internet &amp; Bascule Multi-WAN">Internet &amp; Multi-WAN Failover</h3>
-            <p data-en="Router and gateway configuration, failover routing between lines, and clean cutover so your connection stays up when one line drops." data-fr="Configuration de routeurs et passerelles, bascule automatique entre lignes et mise en service propre pour éviter les coupures.">
-              Router and gateway configuration, failover routing between lines, and clean cutover so your connection stays up when one line drops.
-            </p>
-            <button type="button" class="pick-link" data-service="Internet & Multi-WAN Failover" data-en="Select this service →" data-fr="Choisir ce service →">Select this service →</button>
-          </article>
-
-          <article class="card service-card" data-cat="network">
-            <h3 data-en="Wi-Fi Coverage &amp; Local Networks" data-fr="Couverture Wi-Fi &amp; Réseaux Locaux">Wi-Fi Coverage &amp; Local Networks</h3>
-            <p data-en="Eliminating dead zones, placing access points properly, and organizing local office or shop networks for steady speeds." data-fr="Suppression des zones mortes, placement optimal des points d'accès et structuration des réseaux locaux pour un débit stable.">
-              Eliminating dead zones, placing access points properly, and organizing local office or shop networks for steady speeds.
-            </p>
-            <button type="button" class="pick-link" data-service="Wi-Fi Coverage & Network Setup" data-en="Select this service →" data-fr="Choisir ce service →">Select this service →</button>
-          </article>
-
-          <article class="card service-card" data-cat="security">
-            <h3 data-en="IP Surveillance &amp; Security Checkups" data-fr="Vidéosurveillance IP &amp; Diagnostic Sécurité">IP Surveillance &amp; Security Checkups</h3>
-            <p data-en="Camera installation, angle and storage checks, fault troubleshooting, and practical monitoring setups for commercial and home sites." data-fr="Installation de caméras, vérification de l'angle et du stockage, dépannage et mise en place de surveillance pour locaux et domiciles.">
-              Camera installation, angle and storage checks, fault troubleshooting, and practical monitoring setups for commercial and home sites.
-            </p>
-            <button type="button" class="pick-link" data-service="IP Surveillance & Security" data-en="Select this service →" data-fr="Choisir ce service →">Select this service →</button>
-          </article>
-
-          <article class="card service-card" data-cat="hardware">
-            <h3 data-en="PC Diagnostics, Repair &amp; Structured Cabling" data-fr="Diagnostic PC, Réparation &amp; Câblage">PC Diagnostics, Repair &amp; Structured Cabling</h3>
-            <p data-en="Hardware diagnostics, system tune-ups and OS setups, and neat Ethernet/network cabling without messy loose wires." data-fr="Diagnostic matériel, remise en état système et installation d'OS, ainsi que câblage réseau propre et organisé.">
-              Hardware diagnostics, system tune-ups and OS setups, and neat Ethernet/network cabling without messy loose wires.
-            </p>
-            <button type="button" class="pick-link" data-service="PC Diagnostics, Repair & Cabling" data-en="Select this service →" data-fr="Choisir ce service →">Select this service →</button>
-          </article>
+            <div class="cred-item-label">Operational Experience</div>
+            <div class="cred-item-value">
+              Network &amp; System Administration, IT Support, Hardware &amp; Camera Installations, Linux Forensics &amp; Hardening
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="contact">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="howHeading">How It Works</h2>
-            <p id="howSub">Clear steps from first message to working setup.</p>
+        <h2>Contact</h2>
+        <p class="section-lead">Reach out directly for network, system, or IT infrastructure work in Douala.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Name</h3>
+            <p>MUSEH ARNOLD TEBUG</p>
           </div>
-        </div>
-        <div class="steps">
-          <div class="card step-card">
-            <div class="step-num">1</div>
-            <h3 id="s1Title">Share Your Need</h3>
-            <p id="s1Desc">Message on WhatsApp or email with your location in Douala and what isn't working smoothly.</p>
+          <div class="card">
+            <h3>Phone &amp; Email</h3>
+            <p>Tel: +237 653 972 203<br />Email: arnoldmuseh5@gmail.com</p>
           </div>
-          <div class="card step-card">
-            <div class="step-num">2</div>
-            <h3 id="s2Title">Check &amp; Clear Quote</h3>
-            <p id="s2Desc">Get a straightforward diagnostic or quote separating parts, equipment, and labor before work begins.</p>
-          </div>
-          <div class="card step-card">
-            <div class="step-num">3</div>
-            <h3 id="s3Title">Clean Deployment</h3>
-            <p id="s3Desc">Complete the installation or repair cleanly and verify that your connection, cameras, or systems work as expected.</p>
+          <div class="card">
+            <h3>Location</h3>
+            <p>Douala, Cameroon</p>
           </div>
         </div>
       </div>
@@ -506,85 +418,10 @@
   </main>
 
   <footer>
-    <div class="container footer-row">
-      <div><strong>MTTECH</strong> — Douala, Cameroon</div>
-      <div>
-        <a href="tel:+237653972203">+237 653 972 203</a> •
-        <a href="mailto:arnoldmuseh5@gmail.com">arnoldmuseh5@gmail.com</a>
-      </div>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>MTECH &mdash; MUSEH ARNOLD TEBUG &bull; Douala, Cameroon</span>
+      <span>arnoldmuseh5@gmail.com &bull; +237 653 972 203</span>
     </div>
   </footer>
-
-  <script>
-    const PHONE_WA = "237653972203";
-    const EMAIL_TO = "arnoldmuseh5@gmail.com";
-
-    const i18n = {
-      en: {
-        langBtn: "FR",
-        eyebrow: "Douala, Cameroon • Field & On-Site IT",
-        heroTitle: "Reliable Internet, Networks & Security for Businesses and Homes in Douala.",
-        heroDesc: "Practical technical setups and fast troubleshooting across Douala—built to keep your connection online, your premises monitored, and your computers running without downtime.",
-        ctaQuote: "Request a Site Check or Quote",
-        ctaServices: "View Services",
-        formTitle: "Quick Quote / Site Check",
-        formSub: "Send your neighborhood in Douala and what needs attention.",
-        lblService: "Service Needed",
-        lblArea: "Area / Quarter in Douala",
-        areaPh: "e.g., Akwa, Bonapriso, PK12, Bonamoussadi",
-        lblNotes: "Issue or Requirement",
-        notesPh: "Describe your internet drops, dead zones, cameras, or PC issue...",
-        sendWa: "Send on WhatsApp",
-        sendMail: "Send by Email",
-        servicesHeading: "Core Services",
-        servicesSub: "Focused technical fixes for shops, offices, clinics, and residences.",
-        fAll: "All",
-        fNet: "Internet & Wi-Fi",
-        fSec: "Surveillance",
-        fHw: "PCs & Cabling",
-        howHeading: "How It Works",
-        howSub: "Clear steps from first message to working setup.",
-        s1Title: "Share Your Need",
-        s1Desc: "Message on WhatsApp or email with your location in Douala and what isn't working smoothly.",
-        s2Title: "Check & Clear Quote",
-        s2Desc: "Get a straightforward diagnostic or quote separating parts, equipment, and labor before work begins.",
-        s3Title: "Clean Deployment",
-        s3Desc: "Complete the installation or repair cleanly and verify that your connection, cameras, or systems work as expected."
-      },
-      fr: {
-        langBtn: "EN",
-        eyebrow: "Douala, Cameroun • Intervention Terrain & Sur Site",
-        heroTitle: "Internet Fiable, Réseaux & Sécurité pour Entreprises et Domiciles à Douala.",
-        heroDesc: "Solutions techniques concrètes et dépannage rapide à Douala pour garder votre connexion active, vos locaux surveillés et vos postes de travail opérationnels.",
-        ctaQuote: "Demander un Devis ou Passage",
-        ctaServices: "Voir les Services",
-        formTitle: "Devis Rapide / Diagnostic",
-        formSub: "Indiquez votre quartier à Douala et votre besoin.",
-        lblService: "Service Souhaité",
-        lblArea: "Quartier à Douala",
-        areaPh: "ex. Akwa, Bonapriso, PK12, Bonamoussadi",
-        lblNotes: "Problème ou Besoin",
-        notesPh: "Décrivez vos coupures internet, zones sans Wi-Fi, caméras ou PC...",
-        sendWa: "Envoyer sur WhatsApp",
-        sendMail: "Envoyer par E-mail",
-        servicesHeading: "Services Principaux",
-        servicesSub: "Des interventions ciblées pour boutiques, bureaux, cliniques et particuliers.",
-        fAll: "Tout",
-        fNet: "Internet & Wi-Fi",
-        fSec: "Surveillance",
-        fHw: "PC & Câblage",
-        howHeading: "Comment Ça Marche",
-        howSub: "Un processus simple du premier contact jusqu'à la mise en service.",
-        s1Title: "Expliquez Votre Besoin",
-        s1Desc: "Contactez-nous par WhatsApp ou e-mail avec votre quartier à Douala et le problème rencontré.",
-        s2Title: "Diagnostic & Devis Clair",
-        s2Desc: "Recevez un diagnostic ou un devis détaillant matériel et main-d'œuvre avant toute intervention.",
-        s3Title: "Installation Soignée",
-        s3Desc: "Réalisation propre de l'installation ou de la réparation et vérification du bon fonctionnement."
-      }
-    };
-
-    let lang = "en";
-    const langBtn = document.getElementById("langBtn");
-
-    function app
+</body>
+</html>
